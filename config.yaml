@@ -1,0 +1,53 @@
+# NGS Pipeline Configuration File
+
+# Analysis Type: genome, exome, or targeted
+ANALYSIS_TYPE: "exome"
+
+# Reference Genome
+REFERENCE_GENOME: "/path/to/reference/hg38.fa"
+REFERENCE_INDEX: "/path/to/reference/hg38.fa.fai"
+REFERENCE_DICT: "/path/to/reference/hg38.dict"
+
+# Known Sites for BQSR (Base Quality Score Recalibration)
+KNOWN_SITES_DBSNP: "/path/to/dbsnp/dbsnp_146.hg38.vcf.gz"
+KNOWN_SITES_INDELS: "/path/to/mills/Mills_and_1000G_gold_standard.indels.hg38.vcf.gz"
+KNOWN_SITES_1000G: "/path/to/1000G/1000G_phase1.snps.high_confidence.hg38.vcf.gz"
+
+# Target Regions (for exome/targeted sequencing)
+TARGET_BED: "/path/to/targets/targets.bed"
+TARGET_INTERVALS: "/path/to/targets/targets.interval_list"
+
+# Input Data
+INPUT_DIR: "./raw_data"
+OUTPUT_DIR: "./results"
+
+# Sample Information
+SAMPLE_NAME: "sample001"
+READ1: "sample001_R1.fastq.gz"
+READ2: "sample001_R2.fastq.gz"
+
+# Quality Control Parameters
+FASTQC_THREADS: 4
+TRIMMOMATIC_LEADING: 3
+TRIMMOMATIC_TRAILING: 3
+TRIMMOMATIC_SLIDINGWINDOW: "4:20"
+TRIMMOMATIC_MINLEN: 36
+
+# Alignment Parameters
+BWA_THREADS: 8
+PLATFORM: "ILLUMINA"
+LIBRARY: "lib1"
+
+# Variant Calling Parameters
+GATK_MEMORY: "8g"
+MIN_BASE_QUALITY: 20
+MIN_MAPPING_QUALITY: 20
+
+# Annotation Database
+ANNOVAR_DB: "/path/to/annovar/humandb"
+ANNOVAR_PROTOCOLS: "refGene,gnomad30_genome,clinvar_20220320,cosmic70,dbnsfp42a"
+ANNOVAR_OPERATIONS: "g,f,f,f,f"
+
+# Computational Resources
+MAX_THREADS: 16
+MAX_MEMORY: "32g"
